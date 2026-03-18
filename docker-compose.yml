@@ -19,6 +19,9 @@ services:
       - MINIO_ROOT_USER=admin_user
       - MINIO_ROOT_PASSWORD=admin_password
     volumes:
-      - ./my_block_data:/mnt/block_volume
+      - type: tmpfs
+        target: /mnt/block_volume
+        tmpfs:
+          size: 102400   # 🔥 1MB ONLY
     depends_on:
       - minio
